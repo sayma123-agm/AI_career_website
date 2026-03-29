@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Career Path — Find Your Future in AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Variables ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050810;
+  --surface:#0d1117;
+  --surface2:#131820;
+  --border:#1e2a38;
+  --border2:#243040;
+  --text:#e8edf5;
+  --text2:#8899aa;
+  --text3:#4a5a6a;
+  --accent:#5b8dee;
+  --accent2:#7c3aed;
+  --accent3:#06b6d4;
+  --glow:rgba(91,141,238,0.15);
+  --gold:#f59e0b;
+  --green:#10b981;
+  --red:#ef4444;
+  --radius:12px;
+  --radius-lg:20px;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --transition:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── Canvas bg ─────────────────────────────────────────────────────── */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+
+/* ── Nav ───────────────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:100;background:rgba(5,8,16,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:.25rem}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.875rem;padding:.4rem .8rem;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{color:var(--text);background:var(--surface2)}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:.45rem 1.1rem;border-radius:8px;font-family:var(--font-body);font-size:.875rem;font-weight:500;cursor:pointer;transition:var(--transition)}
+.nav-cta:hover{background:#4a7cdd;transform:translateY(-1px)}
+
+/* ── Sections ──────────────────────────────────────────────────────── */
+section{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+
+/* ── Hero ──────────────────────────────────────────────────────────── */
+#hero{padding:7rem 0 5rem;text-align:center;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(91,141,238,.1);border:1px solid rgba(91,141,238,.3);color:var(--accent);font-size:.8rem;font-weight:600;padding:.35rem 1rem;border-radius:999px;margin-bottom:2rem;letter-spacing:.05em;text-transform:uppercase}
+.hero-badge::before{content:'●';font-size:.5rem;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.5rem}
+h1 .line2{color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text}
+.hero-sub{font-size:1.1rem;color:var(--text2);max-width:560px;margin:0 auto 3rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:10px;font-family:var(--font-body);font-size:.95rem;font-weight:500;cursor:pointer;border:none;transition:var(--transition);text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 30px rgba(91,141,238,.3)}
+.btn-primary:hover{background:#4a7cdd;transform:translateY(-2px);box-shadow:0 0 40px rgba(91,141,238,.4)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--text);display:block}
+.stat-label{font-size:.8rem;color:var(--text3);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── Section headers ───────────────────────────────────────────────── */
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.section-title span{color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text}
+.section-desc{color:var(--text2);max-width:520px;margin:.75rem auto 0;font-weight:300}
+
+/* ── Careers Grid ──────────────────────────────────────────────────── */
+#careers{padding:5rem 0}
+.careers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
+.career-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.career-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow),transparent);opacity:0;transition:var(--transition)}
+.career-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(91,141,238,.12)}
+.career-card:hover::before{opacity:1}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.card-icon{width:48px;height:48px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.demand-badge{font-size:.7rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.demand-badge.high{background:rgba(245,158,11,.1);color:var(--gold);border-color:rgba(245,158,11,.25)}
+.card-title{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+.card-desc{font-size:.875rem;color:var(--text2);line-height:1.5;margin-bottom:1.25rem;font-weight:300}
+.card-meta{display:flex;gap:1.5rem;margin-bottom:1.25rem}
+.meta-item{font-size:.8rem;color:var(--text3)}
+.meta-item strong{color:var(--text);font-weight:500;display:block}
+.skills-list{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{font-size:.75rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text2);padding:.2rem .55rem;border-radius:6px}
+.card-footer{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.salary{font-family:var(--font-display);font-weight:700;color:var(--accent);font-size:1rem}
+.view-btn{font-size:.8rem;color:var(--text2);cursor:pointer;transition:var(--transition);background:none;border:none;font-family:var(--font-body);display:flex;align-items:center;gap:.3rem}
+.view-btn:hover{color:var(--accent)}
+
+/* ── Quiz ──────────────────────────────────────────────────────────── */
+#quiz{padding:5rem 0;background:linear-gradient(180deg,transparent,rgba(91,141,238,.03),transparent)}
+.quiz-wrapper{max-width:680px;margin:0 auto}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;min-height:380px}
+.quiz-progress{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.progress-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:.4s ease}
+.progress-text{font-size:.8rem;color:var(--text3);white-space:nowrap}
+.quiz-question{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:2rem;line-height:1.3}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-option{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;cursor:pointer;transition:var(--transition);font-size:.9rem;color:var(--text);text-align:left;font-family:var(--font-body)}
+.quiz-option:hover{border-color:var(--accent);color:var(--accent);background:rgba(91,141,238,.06)}
+.quiz-option.selected{border-color:var(--accent);background:rgba(91,141,238,.1);color:var(--accent)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
+.quiz-start{text-align:center}
+.quiz-results{text-align:center}
+.results-title{font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:.5rem}
+.results-sub{color:var(--text2);font-size:.9rem;margin-bottom:2rem}
+.result-cards{display:flex;flex-direction:column;gap:.75rem;text-align:left}
+.result-item{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:var(--transition)}
+.result-item:hover{border-color:var(--accent)}
+.result-item.top{border-color:var(--accent);background:rgba(91,141,238,.08)}
+.result-rank{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--text3);width:32px;flex-shrink:0;text-align:center}
+.result-rank.first{color:var(--gold)}
+.result-info{flex:1}
+.result-name{font-weight:600;font-size:.95rem}
+.result-meta{font-size:.8rem;color:var(--text2);margin-top:.15rem}
+.match-bar{width:80px;flex-shrink:0;text-align:right}
+.match-pct{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--accent)}
+.match-label{font-size:.7rem;color:var(--text3)}
+
+/* ── Roadmap Modal ─────────────────────────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:760px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s cubic-bezier(0.4,0,0.2,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(12px)}to{opacity:1;transform:none}}
+.modal-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:10}
+.modal-title-group{display:flex;align-items:center;gap:.75rem}
+.modal-icon{font-size:1.6rem}
+.modal-title{font-family:var(--font-display);font-size:1.4rem;font-weight:800}
+.modal-close{background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.modal-close:hover{color:var(--text);border-color:var(--text3)}
+.modal-body{padding:2rem}
+.modal-skills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.modal-skills .skill-tag{background:rgba(91,141,238,.08);border-color:rgba(91,141,238,.2);color:var(--accent)}
+.roadmap-title{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:1.25rem;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;font-size:.75rem}
+.roadmap-phases{display:flex;flex-direction:column;gap:0}
+.phase-item{display:flex;gap:1.25rem;position:relative}
+.phase-item:not(:last-child)::before{content:'';position:absolute;left:18px;top:36px;bottom:-4px;width:2px;background:var(--border);z-index:0}
+.phase-dot{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;margin-top:.25rem;position:relative;z-index:1}
+.phase-content{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem}
+.phase-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.phase-name{font-weight:600;font-size:.9rem}
+.phase-duration{font-size:.75rem;color:var(--text3);background:var(--surface);border:1px solid var(--border);padding:.15rem .5rem;border-radius:6px}
+.phase-topics{display:flex;flex-wrap:wrap;gap:.4rem}
+.phase-topic{font-size:.78rem;color:var(--text2);background:var(--surface);padding:.2rem .55rem;border-radius:5px;border:1px solid var(--border)}
+.resources-section{margin-top:2rem;border-top:1px solid var(--border);padding-top:1.75rem}
+.resources-list{display:flex;flex-direction:column;gap:.6rem}
+.resource-item{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.resource-info{display:flex;align-items:center;gap:.75rem}
+.resource-type{font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:5px;background:rgba(91,141,238,.1);color:var(--accent);border:1px solid rgba(91,141,238,.2)}
+.resource-name{font-size:.875rem;font-weight:500}
+.resource-right{display:flex;align-items:center;gap:.75rem}
+.free-badge{font-size:.7rem;font-weight:600;color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);padding:.2rem .5rem;border-radius:5px}
+.resource-link{color:var(--accent);font-size:.8rem;text-decoration:none;transition:var(--transition)}
+.resource-link:hover{text-decoration:underline}
+
+/* ── Loading ───────────────────────────────────────────────────────── */
+.loading{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:3rem;color:var(--text3)}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--border);padding:2.5rem 0;margin-top:5rem}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-logo{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--text)}
+.footer-logo span{color:var(--accent)}
+.footer-copy{font-size:.8rem;color:var(--text3)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.8rem;color:var(--text3);text-decoration:none;transition:var(--transition)}
+.footer-links a:hover{color:var(--text)}
+
+/* ── Misc ──────────────────────────────────────────────────────────── */
+.hidden{display:none!important}
+.text-accent{color:var(--accent)}
+@media(max-width:640px){
+  .hero-stats{gap:1.5rem}
+  .careers-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .modal{margin:.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">AI<span>Career</span></a>
+    <div class="nav-links">
+      <a href="#careers">Explore</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+    <button class="nav-cta" onclick="scrollToQuiz()">Find My Path →</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge">✦ AI Job Market 2025</div>
+    <h1>
+      Your Future in AI<br/>
+      <span class="line2">Starts Here</span>
+    </h1>
+    <p class="hero-sub">Discover your ideal AI career path, get a personalised roadmap, and learn exactly what skills you need to land your dream job.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="scrollToQuiz()">🎯 Take the Quiz</button>
+      <a href="#careers" class="btn btn-outline">Explore Careers ↓</a>
+    </div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat"><span class="stat-val" id="stat-careers">6</span><span class="stat-label">Career Paths</span></div>
+      <div class="stat"><span class="stat-val" id="stat-growth">38%</span><span class="stat-label">Job Growth</span></div>
+      <div class="stat"><span class="stat-val" id="stat-salary">$140K</span><span class="stat-label">Avg. Salary</span></div>
+      <div class="stat"><span class="stat-val" id="stat-learners">50K+</span><span class="stat-label">Learners</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Careers -->
+<section id="careers">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Explore</div>
+      <h2 class="section-title">AI Career <span>Paths</span></h2>
+      <p class="section-desc">Six in-demand AI roles with everything you need to know — from skills to salary.</p>
+    </div>
+    <div id="careers-grid" class="careers-grid">
+      <div class="loading"><div class="spinner"></div> Loading careers…</div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Personalised</div>
+      <h2 class="section-title">Find Your <span>Perfect Path</span></h2>
+      <p class="section-desc">Answer 5 quick questions and we'll recommend the best AI career for you.</p>
+    </div>
+    <div class="quiz-wrapper">
+      <div class="quiz-card" id="quiz-card">
+        <!-- Quiz Start Screen -->
+        <div id="quiz-start" class="quiz-start">
+          <div style="font-size:3rem;margin-bottom:1rem">🎯</div>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin-bottom:.5rem">Career Match Quiz</h3>
+          <p style="color:var(--text2);font-size:.9rem;max-width:360px;margin:.5rem auto 2rem">5 questions · 2 minutes · Personalised result</p>
+          <button class="btn btn-primary" onclick="startQuiz()">Start Quiz →</button>
+        </div>
+        <!-- Quiz Questions (hidden initially) -->
+        <div id="quiz-content" class="hidden">
+          <div class="quiz-progress">
+            <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+            <div class="progress-text" id="quiz-progress-text">1 / 5</div>
+          </div>
+          <div class="quiz-question" id="quiz-question-text"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline" id="quiz-back-btn" onclick="quizBack()" style="display:none">← Back</button>
+            <button class="btn btn-primary" id="quiz-next-btn" onclick="quizNext()" disabled style="margin-left:auto">Next →</button>
+          </div>
+        </div>
+        <!-- Results (hidden initially) -->
+        <div id="quiz-results" class="quiz-results hidden">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🎉</div>
+          <div class="results-title">Your Top Matches</div>
+          <div class="results-sub">Based on your answers, here are the best AI careers for you</div>
+          <div class="result-cards" id="result-cards"></div>
+          <button class="btn btn-outline" style="margin-top:1.5rem" onclick="resetQuiz()">Retake Quiz ↺</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span class="modal-icon" id="modal-icon"></span>
+        <span class="modal-title" id="modal-title"></span>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <div class="loading"><div class="spinner"></div> Loading roadmap…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AI<span>Career</span></div>
+    <div class="footer-copy">© 2025 AI Career Path. Built with Python + Flask.</div>
+    <div class="footer-links">
+      <a href="#careers">Careers</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Animated background canvas ────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let w,h,particles=[];
+  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++){
+    particles.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.5+.3,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()});
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=.005;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(91,141,238,${.3+.2*Math.sin(p.a)})`;ctx.fill();
+    });
+    // connection lines
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(91,141,238,${.06*(1-dist/120)})`;ctx.lineWidth=.8;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let quizData=[];
+let currentQ=0;
+let answers=[];
+let selectedOption=null;
+
+// ── Load Stats ────────────────────────────────────────────────────────────────
+async function loadStats(){
+  try{
+    const r=await fetch('/api/stats');
+    const d=await r.json();
+    document.getElementById('stat-careers').textContent=d.total_careers;
+    document.getElementById('stat-growth').textContent=d.job_growth;
+    document.getElementById('stat-learners').textContent=d.learners;
+  }catch(e){}
+}
+
+// ── Load Careers ──────────────────────────────────────────────────────────────
+async function loadCareers(){
+  const grid=document.getElementById('careers-grid');
+  try{
+    const r=await fetch('/api/careers');
+    const data=await r.json();
+    grid.innerHTML='';
+    Object.entries(data).forEach(([id,c])=>{
+      const demandClass=c.demand==='Very High'?'':'high';
+      const card=document.createElement('div');
+      card.className='career-card';
+      card.onclick=()=>openRoadmap(id,c.icon,c.title);
+      card.innerHTML=`
+        <div class="card-header">
+          <div class="card-icon">${c.icon}</div>
+          <span class="demand-badge ${demandClass}">${c.demand}</span>
+        </div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-desc">${c.description}</div>
+        <div class="card-meta">
+          <div class="meta-item"><strong>${c.avg_salary}</strong>Avg Salary</div>
+          <div class="meta-item"><strong>${c.duration}</strong>To Job-Ready</div>
+        </div>
+        <div class="skills-list">${c.skills.slice(0,5).map(s=>`<span class="skill-tag">${s}</span>`).join('')}${c.skills.length>5?`<span class="skill-tag">+${c.skills.length-5}</span>`:''}</div>
+        <div class="card-footer">
+          <span class="salary">${c.avg_salary}</span>
+          <button class="view-btn">View Roadmap →</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }catch(e){
+    grid.innerHTML=`<div style="color:var(--red);padding:2rem">Failed to load careers. Make sure Flask is running.</div>`;
+  }
+}
+
+// ── Roadmap Modal ─────────────────────────────────────────────────────────────
+async function openRoadmap(id,icon,title){
+  document.getElementById('modal-icon').textContent=icon;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML='<div class="loading"><div class="spinner"></div> Loading roadmap…</div>';
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  try{
+    const r=await fetch(`/api/roadmap/${id}`);
+    const d=await r.json();
+    let html=`
+      <div class="modal-skills">${d.skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')}</div>
+      <div class="roadmap-title">📍 Learning Roadmap</div>
+      <div class="roadmap-phases">
+        ${d.roadmap.map((p,i)=>`
+          <div class="phase-item">
+            <div class="phase-dot" style="background:${p.color}">${i+1}</div>
+            <div class="phase-content">
+              <div class="phase-header">
+                <span class="phase-name">${p.phase}</span>
+                <span class="phase-duration">⏱ ${p.duration}</span>
+              </div>
+              <div class="phase-topics">${p.topics.map(t=>`<span class="phase-topic">${t}</span>`).join('')}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="resources-section">
+        <div class="roadmap-title">📚 Recommended Resources</div>
+        <div class="resources-list">
+          ${d.resources.map(res=>`
+            <div class="resource-item">
+              <div class="resource-info">
+                <span class="resource-type">${res.type}</span>
+                <span class="resource-name">${res.name}</span>
+              </div>
+              <div class="resource-right">
+                ${res.free?'<span class="free-badge">FREE</span>':''}
+                ${res.url!=='#'?`<a href="${res.url}" target="_blank" class="resource-link">Visit →</a>`:'<span style="font-size:.75rem;color:var(--text3)">Paid</span>'}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    document.getElementById('modal-body').innerHTML=html;
+  }catch(e){
+    document.getElementById('modal-body').innerHTML=`<div style="color:var(--red);padding:1rem">Error loading roadmap.</div>`;
+  }
+}
+
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalDirect()}
+function closeModalDirect(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── Quiz ──────────────────────────────────────────────────────────────────────
+async function startQuiz(){
+  try{
+    const r=await fetch('/api/quiz');
+    quizData=await r.json();
+    answers=new Array(quizData.length).fill(null);
+    currentQ=0;selectedOption=null;
+    document.getElementById('quiz-start').classList.add('hidden');
+    document.getElementById('quiz-content').classList.remove('hidden');
+    renderQuestion();
+  }catch(e){alert('Failed to load quiz. Is Flask running?')}
+}
+
+function renderQuestion(){
+  const q=quizData[currentQ];
+  const pct=((currentQ)/quizData.length)*100;
+  document.getElementById('quiz-progress-fill').style.width=pct+'%';
+  document.getElementById('quiz-progress-text').textContent=`${currentQ+1} / ${quizData.length}`;
+  document.getElementById('quiz-question-text').textContent=q.question;
+  selectedOption=answers[currentQ];
+  const optDiv=document.getElementById('quiz-options');
+  optDiv.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-option'+(selectedOption===i?' selected':'');
+    btn.textContent=opt.text;
+    btn.onclick=()=>selectOption(i);
+    optDiv.appendChild(btn);
+  });
+  document.getElementById('quiz-next-btn').disabled=selectedOption===null;
+  document.getElementById('quiz-next-btn').textContent=currentQ===quizData.length-1?'See Results 🎯':'Next →';
+  document.getElementById('quiz-back-btn').style.display=currentQ>0?'inline-flex':'none';
+}
+
+function selectOption(i){
+  selectedOption=i;answers[currentQ]=i;
+  document.querySelectorAll('.quiz-option').forEach((b,j)=>b.classList.toggle('selected',j===i));
+  document.getElementById('quiz-next-btn').disabled=false;
+}
+
+async function quizNext(){
+  if(selectedOption===null)return;
+  if(currentQ<quizData.length-1){currentQ++;renderQuestion();}
+  else{await submitQuiz();}
+}
+
+function quizBack(){if(currentQ>0){currentQ--;renderQuestion();}}
+
+async function submitQuiz(){
+  const payload=answers.map((opt,i)=>({question_id:quizData[i].id,option_index:opt}));
+  try{
+    const r=await fetch('/api/quiz/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:payload})});
+    const d=await r.json();
+    showResults(d.results);
+  }catch(e){alert('Error submitting quiz.')}
+}
+
+function showResults(results){
+  document.getElementById('quiz-content').classList.add('hidden');
+  document.getElementById('quiz-results').classList.remove('hidden');
+  const container=document.getElementById('result-cards');
+  container.innerHTML='';
+  const medals=['🥇','🥈','🥉'];
+  results.forEach((res,i)=>{
+    const div=document.createElement('div');
+    div.className='result-item'+(i===0?' top':'');
+    div.onclick=()=>openRoadmap(res.id,res.icon,res.title);
+    div.innerHTML=`
+      <div class="result-rank ${i===0?'first':''}">${medals[i]}</div>
+      <div style="font-size:1.4rem">${res.icon}</div>
+      <div class="result-info">
+        <div class="result-name">${res.title}</div>
+        <div class="result-meta">${res.avg_salary} · ${res.duration}</div>
+      </div>
+      <div class="match-bar">
+        <div class="match-pct">${res.match_pct}%</div>
+        <div class="match-label">match</div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function resetQuiz(){
+  document.getElementById('quiz-results').classList.add('hidden');
+  document.getElementById('quiz-start').classList.remove('hidden');
+  answers=[];currentQ=0;selectedOption=null;
+}
+
+function scrollToQuiz(){document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadStats();
+loadCareers();
+
+// Keyboard close
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect()});
+</script>
+</body>
+</html>
